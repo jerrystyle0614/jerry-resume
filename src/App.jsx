@@ -171,7 +171,7 @@ function scrollTo(id) {
 function Section({ id, children }) {
   return (
     <section id={id} style={{ width: "100%", padding: "80px 0" }}>
-      <div style={{ maxWidth: 960, margin: "0 auto", padding: "0 28px" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px" }}>
         {children}
       </div>
     </section>
@@ -208,7 +208,7 @@ function Nav({ lang, setLang }) {
         borderBottom: scrolled ? "1px solid rgba(34,211,238,0.12)" : "1px solid transparent",
         transition: "background 0.4s, border-color 0.4s"
       }}>
-        <div style={{ maxWidth: 960, margin: "0 auto", padding: "0 28px", height: 56, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px", height: 56, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <span style={{ color: "#22d3ee", fontWeight: 700, letterSpacing: "0.2em", fontSize: 13 }}>JERRY TANG</span>
           <div className="nav-desktop" style={{ display: "flex", alignItems: "center", gap: 24 }}>
             {t.nav.map((n, i) => (
@@ -407,21 +407,21 @@ function useSpotlight() {
 function TimelineCardWrapper({ item, lang, lit, cardRef }) {
   return (
     <div ref={cardRef} className="timeline-card" style={{
-      borderRadius: 16, padding: "20px 22px",
+      borderRadius: 16, padding: "24px 28px",
       border: lit ? "1px solid rgba(34,211,238,0.65)" : "1px solid rgba(34,211,238,0.14)",
       background: lit ? "rgba(34,211,238,0.09)" : "rgba(34,211,238,0.03)",
-      maxWidth: 380, width: "100%", boxSizing: "border-box",
+      maxWidth: 480, width: "100%", boxSizing: "border-box",
       transition: "border-color 0.45s, background 0.45s, box-shadow 0.45s",
       boxShadow: lit ? "0 0 32px 0 rgba(34,211,238,0.12), inset 0 0 24px 0 rgba(34,211,238,0.06)" : "none",
       position: "relative", overflow: "hidden"
     }}>
-      <span style={{ display: "inline-block", padding: "3px 10px", borderRadius: 20, fontSize: 11, fontWeight: 700, color: lit ? "#67e8f9" : "#22d3ee", border: "1px solid rgba(34,211,238,0.4)", background: "rgba(34,211,238,0.1)", marginBottom: 10 }}>{item.period}</span>
-      <p style={{ color: "#64748b", fontSize: 11, margin: "0 0 3px" }}>{item.company}</p>
-      <h3 style={{ color: lit ? "#f8fafc" : "#cbd5e1", fontWeight: 700, fontSize: 14, margin: "0 0 2px", transition: "color 0.4s" }}>{item.role}</h3>
-      <p style={{ color: lit ? "#22d3ee" : "#0e7490", fontSize: 11, margin: "0 0 12px", transition: "color 0.4s" }}>{lang === "zh" ? item.roleEn : item.roleZh}</p>
+      <span style={{ display: "inline-block", padding: "3px 10px", borderRadius: 20, fontSize: 13, fontWeight: 700, color: lit ? "#67e8f9" : "#22d3ee", border: "1px solid rgba(34,211,238,0.4)", background: "rgba(34,211,238,0.1)", marginBottom: 12 }}>{item.period}</span>
+      <p style={{ color: "#64748b", fontSize: 13, margin: "0 0 4px" }}>{item.company}</p>
+      <h3 style={{ color: lit ? "#f8fafc" : "#cbd5e1", fontWeight: 700, fontSize: 18, margin: "0 0 3px", transition: "color 0.4s" }}>{item.role}</h3>
+      <p style={{ color: lit ? "#22d3ee" : "#0e7490", fontSize: 13, margin: "0 0 14px", transition: "color 0.4s" }}>{lang === "zh" ? item.roleEn : item.roleZh}</p>
       <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
         {item.points.map((p, j) => (
-          <li key={j} style={{ display: "flex", gap: 8, marginBottom: 6, fontSize: 12, color: lit ? "#cbd5e1" : "#64748b", lineHeight: 1.6, transition: "color 0.4s" }}>
+          <li key={j} style={{ display: "flex", gap: 8, marginBottom: 8, fontSize: 14, color: lit ? "#cbd5e1" : "#64748b", lineHeight: 1.75, transition: "color 0.4s" }}>
             <span style={{ color: "#22d3ee", flexShrink: 0, marginTop: 2 }}>▸</span>{p}
           </li>
         ))}
@@ -557,10 +557,10 @@ function AchievementsSection({ lang }) {
               onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(34,211,238,0.55)"; e.currentTarget.style.transform = "translateY(-3px)"; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(34,211,238,0.18)"; e.currentTarget.style.transform = "translateY(0)"; }}>
               <div style={{ fontSize: 28, marginBottom: 12 }}>{a.icon}</div>
-              <h3 style={{ color: "#f1f5f9", fontWeight: 700, fontSize: 14, marginBottom: 14, lineHeight: 1.4 }}>{a.title}</h3>
+              <h3 style={{ color: "#f1f5f9", fontWeight: 700, fontSize: 18, marginBottom: 14, lineHeight: 1.4 }}>{a.title}</h3>
               <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
                 {a.points.map((p, j) => (
-                  <li key={j} style={{ display: "flex", gap: 8, marginBottom: 7, fontSize: 12, color: "#94a3b8", lineHeight: 1.65 }}>
+                  <li key={j} style={{ display: "flex", gap: 8, marginBottom: 7, fontSize: 14, color: "#94a3b8", lineHeight: 1.75 }}>
                     <span style={{ color: "#22d3ee", flexShrink: 0, marginTop: 2 }}>▸</span>{p}
                   </li>
                 ))}
@@ -662,7 +662,7 @@ function ContactSection({ lang }) {
 function Footer() {
   return (
     <footer style={{ borderTop: "1px solid rgba(34,211,238,0.1)", padding: "28px 0", textAlign: "center" }}>
-      <p style={{ color: "#334155", fontSize: 12, margin: 0 }}>© 2026 湯佳凱 Jerry Tang · Built with React + Tailwind CSS</p>
+      <p style={{ color: "#334155", fontSize: 12, margin: 0 }}>© 2026 湯佳凱 Jerry Tang </p>
     </footer>
   );
 }
