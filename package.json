@@ -2,7 +2,7 @@
   "name": "jerry-resume",
   "version": "1.0.0",
   "private": true,
-  "homepage": "https://你的GitHub帳號.github.io/jerry-resume",
+  "homepage": "https://jerrystyle0614.github.io/jerry-resume",
   "type": "module",
   "scripts": {
     "dev": "vite",
